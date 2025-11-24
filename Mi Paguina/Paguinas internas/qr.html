@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generador QR - Fractor999</title>
+    <link rel="stylesheet" href="../Estilo-Principal.css">
+    <link rel="icon" href="../images/Logo-Fractor.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="../images/Logo-Fractor.ico">
+    <link rel="mask-icon" href="../images/favicon.svg" color="#06b6d4">
+    <link rel="apple-touch-icon" href="../images/favicon.svg">
+  </head>
+  <body>
+    <header>
+      <h1>Generador QR</h1>
+      <nav>
+        <ul>
+          <li><a href="../Principal.html">Inicio</a></li>
+          <li><a href="../Paguinas internas/estante.html">Estante</a></li>
+          <li><a href="../Paguinas internas/bot.html">Bot</a></li>
+          <li><a href="../Paguinas internas/contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="qr-panel">
+        <div class="qr-controls">
+          <button id="helpBtn" class="btn btn-ghost" aria-haspopup="dialog" title="Ayuda rápida">?</button>
+          <!-- Modal help -->
+          <div id="helpModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="helpTitle">
+            <div class="modal-content">
+              <button id="helpClose" class="modal-close" aria-label="Cerrar">×</button>
+              <h3 id="helpTitle">Cómo usar el Generador QR</h3>
+              <ol>
+                <li>Escribe el <strong>texto o URL</strong> que quieras convertir en código QR.</li>
+                <li>Elige el <strong>tamaño</strong> (px) y el <strong>nivel de corrección</strong> (L,M,Q,H).</li>
+                <li>Si quieres que el PNG sea generado por el servidor (mejor calidad y posibilidad de incrustar logo), marca <em>Usar servidor Python</em>. Asegúrate de ejecutar el servidor local.</li>
+                <li>Haz clic en <strong>Generar QR</strong>. La vista previa aparecerá a la derecha y podrás descargar el PNG con el botón <strong>Descargar</strong>.</li>
+                <li>Si abres la página con <code>file://</code> y usas el servidor, sirve la página con un servidor HTTP o habilita CORS en el servidor (ya incluido en la configuración recomendada).</li>
+              </ol>
+              <h4>Comandos útiles</h4>
+              <pre># Instala dependencias
+pip install -r requirements.txt
+# Ejecuta el servidor Flask (ruta con espacios entre comillas)
+C:/Users/Fractor/AppData/Local/Microsoft/WindowsApps/python3.11.exe "d:/Proyectos/Web/Mi Paguina/qr_server.py"
+              </pre>
+              <p class="muted">Consejo: si no deseas ejecutar el servidor, deja la casilla sin marcar; el generador usará Google Charts para crear el QR (requiere conexión a Internet).</p>
+            </div>
+          </div>
+          <label for="qrText">Texto o URL</label>
+          <input id="qrText" placeholder="https://ejemplo.com o texto libre" value="https://ejemplo.com/ejemplo-de-qr">
+
+          <div class="qr-row">
+            <label for="qrSize">Tamaño</label>
+            <select id="qrSize">
+              <option value="200">200px</option>
+              <option value="300" selected>300px</option>
+              <option value="400">400px</option>
+            </select>
+            <label for="qrLevel">Nivel corrección</label>
+            <select id="qrLevel">
+              <option value="L">L (bajo)</option>
+              <option value="M" selected>M (medio)</option>
+              <option value="Q">Q (alto)</option>
+              <option value="H">H (máx)</option>
+            </select>
+          </div>
+
+          <div class="qr-actions">
+            <button id="generateBtn" class="btn">Generar QR</button>
+            <button id="downloadBtn" class="btn btn-ghost" disabled>Descargar</button>
+            <label class="toggle"><input type="checkbox" id="useServer"> Usar servidor Python</label>
+          </div>
+          <p class="muted">Puedes generar localmente si no ejecutas el servidor; con el servidor obtendrás un PNG directo desde Python.</p>
+        </div>
+
+        <div class="qr-preview" id="preview">
+          <p class="muted">Aquí aparecerá el QR generado.</p>
+        </div>
+        <div class="qr-history">
+          <div class="history-controls">
+            <button id="historyBtn" class="btn btn-ghost">Ver historial</button>
+          </div>
+          <div id="historyContainer" class="history-grid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Fractor999</p>
+    </footer>
+
+    <script src="../js/qr.js"></script>
+  </body>
+</html>

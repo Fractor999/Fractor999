@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel de administración</title>
+    <link rel="stylesheet" href="../../Estilo-Principal.css">
+    <link rel="icon" href="../../images/Logo-Fractor.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="../../images/Logo-Fractor.ico">
+    <link rel="mask-icon" href="../../images/favicon.svg" color="#06b6d4">
+    <link rel="apple-touch-icon" href="../../images/favicon.svg">
+  </head>
+  <body>
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <h1>Panel de Administración</h1>
+        <p class="muted">Controla contactos, QR y configuración del sitio</p>
+      </div>
+      <div class="admin-header-right">
+        <a href="../../Principal.html" class="btn">Ir al inicio</a>
+        <button id="logoutBtn" class="btn btn-ghost">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <main class="admin-main">
+        <section class="admin-section">
+          <h2>Panel de novedades</h2>
+          <div class="news-admin">
+            <div class="news-list" id="adminNews" aria-live="polite"></div>
+            <div class="news-form">
+              <form id="newsForm">
+                <label for="newsTitle">Título</label>
+                <input id="newsTitle" type="text" placeholder="Título" required>
+                <label for="newsBody">Texto</label>
+                <textarea id="newsBody" placeholder="Texto de la novedad" required></textarea>
+                <label for="newsImageFile">Imagen (opcional)</label>
+                <div class="file-select-row">
+                  <button id="newsImageBtn" type="button" class="btn btn-ghost">Seleccionar imagen</button>
+                  <span id="newsFileName" class="file-name muted">Ninguna</span>
+                </div>
+                <input id="newsImageFile" type="file" accept="image/*" style="display:none">
+                <img id="newsPreview" class="news-preview-img" alt="Vista previa" style="display:none">
+                <input id="newsImage" type="text" placeholder="Nombre de imagen (opcional)" style="display:none">
+                <div class="form-actions">
+                  <button class="btn" type="submit">Agregar novedad</button>
+                  <button id="newsReset" type="button" class="btn btn-ghost">Limpiar</button>
+                </div>
+                <div id="newsStatus" style="margin-top:8px"></div>
+              </form>
+            </div>
+          </div>
+        </section>
+        <section class="admin-section">
+          <h2>Mensajes de contacto</h2>
+          <div id="adminContacts"></div>
+        </section>
+        <section class="admin-section">
+          <h2>Historial de QR</h2>
+          <div id="adminHistory"></div>
+        </section>
+      </main>
+
+      <aside class="admin-aside">
+        <div class="admin-tools">
+          <h3>Herramientas administrativas</h3>
+          <div class="admin-tools-row">
+            <button id="btnClearContacts" class="btn btn-ghost">Limpiar contactos</button>
+            <button id="btnClearHistory" class="btn btn-ghost">Limpiar historial QR</button>
+            <a id="btnBackup" class="btn" href="#">Descargar respaldo DB</a>
+          </div>
+        </div>
+
+        <div class="admin-change-pw">
+          <h3>Cambiar contraseña</h3>
+          <form id="changePwForm">
+            <label for="curpw">Contraseña actual</label>
+            <input id="curpw" type="password">
+            <label for="newpw">Nueva contraseña</label>
+            <input id="newpw" type="password">
+            <div class="contact-actions" style="margin-top:10px">
+              <button class="btn" type="submit">Actualizar contraseña</button>
+            </div>
+            <div id="changePwStatus" style="margin-top:8px"></div>
+          </form>
+        </div>
+      </aside>
+    </div>
+    <script src="../../js/admin.js"></script>
+  </body>
+</html>

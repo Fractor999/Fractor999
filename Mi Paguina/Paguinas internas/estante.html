@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estante - Fractor999</title>
+    <link rel="stylesheet" href="../Estilo-Principal.css">
+    <link rel="icon" href="../images/Logo-Fractor.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="../images/Logo-Fractor.ico">
+    <link rel="mask-icon" href="../images/favicon.svg" color="#06b6d4">
+    <link rel="apple-touch-icon" href="../images/favicon.svg">
+  </head>
+  <body>
+    <header>
+      <h1>Estante</h1>
+      <nav>
+        <ul>
+          <li><a href="../Principal.html">Inicio</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shelf">
+        <div class="shelf-controls">
+          <div class="upload-area" id="uploadArea">
+            <p>Arrastra archivos aquí o
+              <label for="fileInput" class="btn btn-ghost">Seleccionar archivos</label>
+              <button id="selectFolder" type="button" class="btn">Seleccionar carpeta (Agregar todo)</button>
+            </p>
+            <input type="file" id="fileInput" multiple accept="image/*,video/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <!-- input para seleccionar carpeta (webkits) -->
+            <input type="file" id="folderInput" webkitdirectory directory multiple style="display:none">
+          </div>
+          <div class="cloud-quick">
+            <label for="cloudUrl">Acceso rápido a la nube Diver:</label>
+            <div class="cloud-row">
+              <input id="cloudUrl" placeholder="https://drive.ejemplo.com/tu-carpeta">
+              <button id="openCloud">Abrir</button>
+            </div>
+            <p class="muted">Pega la URL de tu carpeta Diver y pulsa Abrir.</p>
+          </div>
+        </div>
+
+        <div class="shelf-gallery" id="gallery">
+          <!-- tarjetas generadas por JS -->
+        </div>
+
+        <div class="shelf-footer">
+          <button id="clearShelf" class="secondary">Limpiar estante</button>
+          <p class="muted">Los archivos se guardan localmente en tu navegador (localStorage). No compartas información sensible.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Fractor999</p>
+    </footer>
+
+    <script src="../js/estante.js"></script>
+  </body>
+</html>

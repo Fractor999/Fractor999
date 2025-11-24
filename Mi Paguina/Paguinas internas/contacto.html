@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacto - Fractor999</title>
+    <link rel="stylesheet" href="../Estilo-Principal.css">
+    <link rel="icon" href="../images/Logo-Fractor.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="../images/Logo-Fractor.ico">
+    <link rel="mask-icon" href="../images/favicon.svg" color="#06b6d4">
+    <link rel="apple-touch-icon" href="../images/favicon.svg">
+  </head>
+  <body>
+    <header>
+      <h1>Contacto</h1>
+      <nav>
+        <ul>
+          <li><a href="../Principal.html">Inicio</a></li>
+          <li><a href="../Paguinas internas/estante.html">Estante</a></li>
+          <li><a href="../Paguinas internas/qr.html">Generador QR</a></li>
+          <li><a href="../Paguinas internas/bot.html">Bot</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="contact-panel">
+        <div class="contact-card">
+          <h2>Escríbenos</h2>
+          <p class="muted">Rellena el formulario y nos pondremos en contacto contigo.</p>
+          <form id="contactForm">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" placeholder="Tu nombre (opcional)">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="tu@ejemplo.com">
+
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="6" placeholder="Escribe tu mensaje o comentario aquí"></textarea>
+
+            <div class="contact-actions">
+              <button type="submit" class="btn">Enviar mensaje</button>
+              <button type="button" id="contactClear" class="btn btn-ghost">Limpiar</button>
+            </div>
+          </form>
+          <div id="contactStatus" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Fractor999</p>
+    </footer>
+
+    <script src="../js/contact.js"></script>
+  </body>
+</html>

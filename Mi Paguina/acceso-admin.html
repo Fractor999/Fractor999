@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acceso y QR del sitio - Fractor999</title>
+    <link rel="stylesheet" href="Estilo-Principal.css">
+    <link rel="icon" href="images/Logo-Fractor.ico" type="image/x-icon">
+  </head>
+  <body>
+    <header style="display:flex;align-items:center;gap:12px;padding:18px">
+      <a href="acceso-admin.html" class="logo-link" style="display:flex;align-items:center;text-decoration:none;color:inherit">
+        <img src="images/Logo-Fractor.ico" alt="Fractor999" class="logo-img" style="width:56px;height:56px;margin-right:12px">
+        <div>
+          <h1 style="margin:0">Fractor999</h1>
+          <p class="muted" style="margin:0">Acceso y QR</p>
+        </div>
+      </a>
+      <nav style="margin-left:auto">
+        <a class="btn" href="Principal.html">Volver</a>
+      </nav>
+    </header>
+
+    <main style="max-width:900px;margin:28px auto;padding:18px">
+      <section class="card">
+        <h2>Acceso y comandos</h2>
+        <p class="muted">QR público (si existe) y comandos para iniciar el servidor en tu máquina.</p>
+        <div id="qrContainer" style="margin-top:12px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <img id="siteQr" src="images/site-qr.png" alt="QR del sitio" style="max-width:320px;display:block;border:1px solid rgba(0,0,0,0.06);padding:8px;background:#fff;border-radius:8px">
+          <div id="qrPlaceholder" class="muted" style="display:none">No hay QR disponible. Sube <code>images/site-qr.png</code> para mostrar el QR aquí.</div>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <a class="btn" href="Paguinas%20internas/admin/login.html">Abrir login admin</a>
+            <button id="checkServerBtn" class="btn btn-ghost">Comprobar servidor</button>
+            <button id="showCmdBtn" class="btn btn-ghost">Mostrar comandos</button>
+          </div>
+        </div>
+
+        <pre id="startCmd" style="display:none;margin-top:12px;padding:12px;background:rgba(255,255,255,0.02);border-radius:8px;overflow:auto"># PowerShell: activar entorno virtual (si existe) y arrancar servidor
+PS> .\.venv\Scripts\Activate.ps1
+PS> python -u "d:\\Proyectos\\Web\\Mi Paguina\\qr_server.py"
+
+# Alternativa sin venv (si Python ya está en PATH):
+PS> python -u "d:\\Proyectos\\Web\\Mi Paguina\\qr_server.py"
+</pre>
+        <div style="margin-top:8px"><button id="copyCmd" class="btn btn-small btn-ghost" style="display:none">Copiar comandos</button></div>
+        <div id="diagOutput" style="margin-top:12px;color:var(--muted)"></div>
+      </section>
+    </main>
+
+    <script>
+      // Mostrar/ocultar QR placeholder según existencia
+      (function(){
+        const img = document.getElementById('siteQr');
+        const ph = document.getElementById('qrPlaceholder');
+        if(!img) return;
+        img.addEventListener('load', ()=>{ img.style.display='block'; if(ph) ph.style.display='none'; });
+        img.addEventListener('error', ()=>{ img.style.display='none'; if(ph) ph.style.display='block'; });
+        if(img.complete && img.naturalWidth){ img.style.display='block'; if(ph) ph.style.display='none'; }
+      })();
+
+      // Botones: comprobar servidor, mostrar y copiar comandos
+      (function(){
+        const out = document.getElementById('diagOutput');
+        const btn = document.getElementById('checkServerBtn');
+        const showBtn = document.getElementById('showCmdBtn');
+        const startPre = document.getElementById('startCmd');
+        const copyBtn = document.getElementById('copyCmd');
+        function setOut(msg, ok=true){ if(!out) return; out.innerText = msg; out.style.color = ok ? 'var(--muted)' : '#ff7b7b'; }
+        if(btn){ btn.addEventListener('click', async ()=>{
+          setOut('Comprobando /admin/status...');
+          try{ const r = await fetch('/admin/status', { credentials: 'include' }); const j = await r.json().catch(()=>({})); if(r.ok) setOut('Servidor OK. is_admin='+(j.is_admin?'true':'false')); else setOut('Respuesta: '+(j.error||r.status), false); }
+          catch(e){ setOut('Error de red: '+e.message, false); }
+        }); }
+        if(showBtn && startPre && copyBtn){
+          showBtn.addEventListener('click', ()=>{ startPre.style.display = startPre.style.display==='none' ? 'block' : 'none'; copyBtn.style.display = startPre.style.display==='block' ? 'inline-block' : 'none'; });
+          copyBtn.addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(startPre.innerText); setOut('Comandos copiados'); }catch(e){ setOut('No se pudo copiar: '+e.message, false); } });
+        }
+      })();
+    </script>
+  </body>
+</html>

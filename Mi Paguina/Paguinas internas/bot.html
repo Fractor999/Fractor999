@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bot - Fractor999</title>
+    <link rel="stylesheet" href="../Estilo-Principal.css">
+    <link rel="icon" href="../images/Logo-Fractor.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="../images/Logo-Fractor.ico">
+    <link rel="mask-icon" href="../images/favicon.svg" color="#06b6d4">
+    <link rel="apple-touch-icon" href="../images/favicon.svg">
+  </head>
+  <body>
+    <header>
+      <h1>Bot</h1>
+      <nav>
+        <ul>
+          <li><a href="../Principal.html">Inicio</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="chat-wrap">
+        <div class="chat-panel">
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <form id="chatForm" class="chat-form">
+            <input id="userInput" autocomplete="off" placeholder="Escribe tu mensaje..." aria-label="Tu mensaje">
+            <button type="submit">Enviar</button>
+          </form>
+          <div class="chat-options">
+            <label><input type="checkbox" id="useAi"> Usar IA (requiere servidor)</label>
+            <button id="clearBtn" class="secondary">Limpiar</button>
+          </div>
+        </div>
+        <aside class="chat-help">
+          <h3>Comandos útiles</h3>
+          <ul>
+            <li>Saluda: "hola", "buenas"</li>
+            <li>Pide ayuda: "ayuda", "qué puedes hacer"</li>
+            <li>Pide fecha/hora: "qué hora es"</li>
+            <li>Navega: "abrir estante"</li>
+            <li>Contacto: "cómo contacto"</li>
+          </ul>
+          <p class="muted">Modo IA: si quieres respuestas más avanzadas, configura un servidor/proxy que llame a la API de tu preferencia (no incluyas claves en el frontend).</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Fractor999</p>
+    </footer>
+
+    <script src="../js/bot.js"></script>
+  </body>
+</html>

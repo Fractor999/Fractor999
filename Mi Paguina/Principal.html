@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Mi Paguina - Principal</title>
+		<link rel="stylesheet" href="Estilo-Principal.css">
+			<link rel="icon" href="images/Logo-Fractor.ico" type="image/x-icon">
+			<link rel="shortcut icon" href="images/Logo-Fractor.ico">
+			<!-- Fallback y soporte moderno -->
+			<link rel="mask-icon" href="images/favicon.svg" color="#06b6d4">
+			<link rel="apple-touch-icon" href="images/favicon.svg">
+			<meta name="theme-color" content="#0b1116">
+	</head>
+	<body>
+		<header>
+			<a id="logoLink" href="acceso-admin.html" class="logo-link" title="Acceso y QR del sitio">
+				<img src="images/Logo-Fractor.ico" alt="Fractor999" class="logo-img" style="width:36px;height:36px;vertical-align:middle;margin-right:8px">
+				<span>Fractor999</span>
+			</a>
+			<nav>
+				<ul>
+					<li><a href="Principal.html">Inicio</a></li>
+					<li><a href="Paguinas internas/estante.html">Estante</a></li>
+					<li><a href="Paguinas internas/qr.html">Generador QR</a></li>
+					<li><a href="Paguinas internas/bot.html">Bot</a></li>
+					<li><a href="Paguinas internas/contacto.html">Contacto</a></li>
+					</ul>
+			</nav>
+		</header>
+
+		<main>
+			<!-- Panel de novedades -->
+			<section id="newsPanel" class="news-panel">
+				<!-- Aquí se cargan las novedades desde el servidor -->
+			</section>
+			<!-- Sección de bienvenida: bloques de texto -->
+			<section class="welcome">
+				<h2 class="sr-only">Introducción</h2>
+				<div class="welcome-grid">
+					<article class="welcome-block">
+						<div class="icon">💡</div>
+						<h3>Bienvenido</h3>
+						<p>Bienvenido a Fractor999. Aquí encontrarás proyectos, recursos y una comunidad lista para ayudarte a crecer.</p>
+					</article>
+					<article class="welcome-block">
+						<div class="icon">🔧</div>
+						<h3>Herramientas</h3>
+						<p>Accede a utilidades, tutoriales y el estante donde organizamos recursos útiles para tus proyectos.</p>
+					</article>
+					<article class="welcome-block">
+						<div class="icon">🤝</div>
+						<h3>Comunidad</h3>
+						<p>Conecta con otras personas, comparte ideas y colabora en proyectos interesantes.</p>
+					</article>
+				</div>
+			</section>
+		</main>
+		<script src="js/news.js"></script>
+		</body>
+	</html>
